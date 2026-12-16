@@ -25,8 +25,7 @@ import SqliteSponsorMaterialRepository from "@/infrastructure/repositories/sqlit
 import { ISponsorsRepository } from "@/application/repositories/ISponsorsRepository";
 import SqliteSponsorRepository from "@/infrastructure/repositories/sqlite/SqliteSponsorRepository";
 
-const main = () => {
-  
+function main() {
   const DB_FILENAME = "database.db";
   const DB_PATH: string = path.resolve(__dirname, "../../storage/", DB_FILENAME)
   
