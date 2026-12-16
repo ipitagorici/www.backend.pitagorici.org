@@ -1,11 +1,28 @@
 services:
-  backend:
+  api:
     build: .
     container_name: pitagorici-backend
     env_file:
       - .env
-    ports:
-      - "${PORT:-3000}:${PORT:-3000}"
     volumes:
       - ./storage:/app/storage
     restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: pitagorici-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - api
+
+volumes:
+  caddy_data:
+  caddy_config:
