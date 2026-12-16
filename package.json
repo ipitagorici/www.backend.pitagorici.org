@@ -22,6 +22,7 @@
     "test": "npx tsx --test tests/**/*.test.ts",
     "dev": "nodemon --exec tsx src/presentation/entrypoint.ts",
     "build": "tsc",
-    "start": "node dist/presentation/entrypoint.ts"
+    "start": "node dist/presentation/entrypoint.ts",
+    "seed": "tsx storage/seed.ts"
   }
 }

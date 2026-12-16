@@ -43,8 +43,8 @@ const main = () => {
   
   const TTLSeconds = 60 * 60; // 1-hour cache
   const photosRepository: IPhotosRepository = new FlickrPhotosRepository(
-    env.FLICKR_API_KEY,
-    env.FLICKR_USER_ID,
+    env.FLICKR_API_KEY ?? "not defined",
+    env.FLICKR_USER_ID ?? "not defined",
     TTLSeconds
   );
   const rassegneRepository: IRassegneRepository = new SqliteRassegneRepository(database);

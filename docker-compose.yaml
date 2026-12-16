@@ -1,0 +1,11 @@
+services:
+  backend:
+    build: .
+    container_name: pitagorici-backend
+    env_file:
+      - .env
+    ports:
+      - "${PORT:-3000}:${PORT:-3000}"
+    volumes:
+      - ./storage:/app/storage
+    restart: unless-stopped
